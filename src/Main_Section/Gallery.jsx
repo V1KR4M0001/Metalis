@@ -9,6 +9,8 @@ import galleryImage07 from "../Assets1/gallery-marquee-07.webp";
 import galleryImage08 from "../Assets1/gallery-marquee-08.webp";
 import galleryImage09 from "../Assets1/gallery-marquee-09.webp";
 import galleryImage10 from "../Assets1/gallery-marquee-10.webp";
+import galleryImage11 from "../Assets1/gallery-marquee-11.webp";
+import galleryImage12 from "../Assets1/gallery-marquee-12.webp";
 
 const galleryItems = [
   {
@@ -81,6 +83,20 @@ const galleryItems = [
     image: galleryImage10,
     alt: "Warm contemporary lounge with large windows and natural finishes",
   },
+  {
+    id: "warm-interior",
+    category: "LIVING / STORAGE",
+    title: "Warmth in every line",
+    image: galleryImage11,
+    alt: "Warm contemporary lounge with large windows and natural finishes",
+  },
+  {
+    id: "warm-interior",
+    category: "LIVING / STORAGE",
+    title: "Warmth in every line",
+    image: galleryImage12,
+    alt: "Warm contemporary lounge with large windows and natural finishes",
+  },
 ];
 
 function GalleryCard({ item, index, isClone = false }) {
@@ -99,7 +115,7 @@ function GalleryCard({ item, index, isClone = false }) {
       />
       <span className="gallery-marquee__shade" aria-hidden="true" />
       <span className="gallery-marquee__index">
-        {String(index + 1).padStart(2, "0")} <span>/ 10</span>
+        {String(index + 1).padStart(2, "0")} <span>/ 12</span>
       </span>
       <figcaption className="gallery-marquee__caption">
         <span className="gallery-marquee__category">{item.category}</span>

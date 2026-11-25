@@ -34,9 +34,17 @@ function ProductArtwork({ item, animationRun = 0, showHint = false }) {
         {item.visual === 'kitchen' && (
           <span className="extended-card__kitchen">
             <span className="extended-card__kitchen-run">
-              <i />
-              <i />
-              <i />
+              <span className="kitchen-door">
+                <i />
+              </span>
+
+              <span className="kitchen-door">
+                <i />
+              </span>
+
+              <span className="kitchen-door">
+                <i />
+              </span>
             </span>
             <span className="extended-card__kitchen-island">
               <i />
