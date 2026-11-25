@@ -7021,48 +7021,108 @@ main > section[id] {
   z-index: 2;
 }
 
-/* Tablet screens */
+/* TABLET VIEW */
 
 @media (max-width: 1024px) {
-  .our-work__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: none;
-    grid-auto-rows: 300px;
+  .project-modal {
+    padding: 18px;
   }
 
-  .our-work__grid .work-card--featured {
-    display: block;
-    grid-column: 1 / -1;
-    grid-row: auto;
+  .project-modal__panel {
     width: 100%;
-    height: 350px;
-    min-height: 350px;
-    visibility: visible;
+    height: 78dvh;
+    max-height: calc(100dvh - 36px);
+
+    grid-template-columns: 42% 58%;
+    grid-template-rows: minmax(0, 1fr);
   }
 
-  .our-work__grid {
-    grid-auto-rows: 350px;
+  .project-modal__content {
+    padding: 28px 22px;
+    gap: 14px;
+  }
+
+  .project-modal__content h3 {
+    font-size: 2rem;
+  }
+
+  .project-modal__specs {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .project-modal__specs div {
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
   }
 }
 
-/* Mobile screens */
+/* MOBILE VIEW */
 
 @media (max-width: 600px) {
-  .our-work__grid {
-    grid-template-columns: 1fr;
-    grid-template-rows: none;
-    grid-auto-rows: 280px;
-    gap: 12px;
+  .project-modal {
+    padding: 12px;
   }
 
-  .our-work__grid .work-card--featured {
-    display: block;
-    grid-column: 1 / -1;
-    grid-row: auto;
+  .project-modal__panel {
     width: 100%;
-    height: 280px;
-    min-height: 280px;
-    visibility: visible;
+    height: 88dvh;
+    max-height: calc(100dvh - 24px);
+
+    grid-template-columns: 1fr;
+    grid-template-rows:
+      clamp(120px, 28dvh, 230px)
+      minmax(0, 1fr);
+
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .project-modal__media {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .project-modal__media img {
+    object-fit: cover;
+  }
+
+  .project-modal__content {
+    padding: 20px;
+    gap: 14px;
+
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .project-modal__content h3 {
+    font-size: 1.8rem;
+  }
+
+  .project-modal__eyebrow {
+    font-size: 0.6rem;
+    padding-right: 0;
+  }
+
+  .project-modal__text {
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+
+  .project-modal__section {
+    padding-top: 14px;
+  }
+
+  .project-modal__close {
+    top: 10px;
+    right: 10px;
+  }
+
+  .project-modal__media::after {
+    padding: 20px 16px 12px;
+    font-size: 10px;
   }
 }
 
@@ -7080,6 +7140,687 @@ main > section[id] {
     object-fit: cover;
     opacity: 1;
     visibility: visible;
+  }
+}
+
+/* Popup animations */
+
+@keyframes project-modal-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes project-modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-modal,
+  .project-modal__panel {
+    animation: none;
+  }
+}
+
+/* ==================================
+   PREMIUM PROJECT POPUP
+================================== */
+
+.work-card {
+  cursor: pointer;
+}
+
+.work-card:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.project-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: grid;
+  place-items: center;
+  padding: 24px;
+
+  background: rgba(10, 18, 15, 0.65);
+  backdrop-filter: blur(5px);
+
+  animation: project-modal-fade 0.25s ease;
+}
+
+/* Main popup card */
+
+.project-modal__panel {
+  position: relative;
+  display: grid;
+
+  grid-template-columns: 46% 54%;
+  grid-template-rows: minmax(0, 1fr);
+
+  width: min(100%, 1300px);
+  height: 70dvh;
+  max-height: calc(100dvh - 48px);
+
+  background: #f5f2eb;
+  color: #182622;
+
+  border: 1px solid #d7cdb9;
+  border-radius: 14px;
+
+  overflow: hidden;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+
+  animation: project-modal-rise 0.35s ease;
+}
+
+/* Project image */
+
+.project-modal__media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  aspect-ratio: auto;
+  overflow: hidden;
+}
+
+.project-modal__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Premium image branding */
+
+.project-modal__media::after {
+  content: "METALIS";
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  padding: 30px 24px 20px;
+
+  background: linear-gradient(
+    transparent,
+    rgba(10, 18, 15, 0.75)
+  );
+
+  color: #e4ce9a;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 5px;
+
+  pointer-events: none;
+}
+
+/* Project content */
+
+.project-modal__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  gap: 18px;
+  padding: 36px;
+
+  min-width: 0;
+  min-height: 0;
+
+  background: #f5f2eb;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+
+  color-scheme: light;
+  scrollbar-width: thin;
+  scrollbar-color: #b6a17a transparent;
+}
+
+.project-modal__content > * {
+  flex-shrink: 0;
+}
+
+/* Category */
+
+.project-modal__eyebrow {
+  margin: 0;
+  padding-right: 38px;
+
+  color: #8b713f;
+  font-size: 0.65rem;
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Project heading */
+
+.project-modal__content h3 {
+  margin: 0;
+
+  color: #182622;
+  font-family: Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 400;
+
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+/* Project description */
+
+.project-modal__text {
+  margin: 0;
+
+  color: #66645f;
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+/* Information sections */
+
+.project-modal__section {
+  padding-top: 18px;
+  border-top: 1px solid #dcd5c8;
+}
+
+.project-modal__section h4 {
+  margin: 0 0 12px;
+
+  color: #182622;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.project-modal__section p {
+  margin: 0;
+
+  color: #66645f;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+/* Basic details */
+
+.project-modal__specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.project-modal__specs div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+  padding: 12px;
+
+  background: #ebe6db;
+  border-radius: 5px;
+}
+
+.project-modal__specs dt {
+  color: #806b43;
+
+  font-size: 0.6rem;
+  font-weight: 700;
+
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.project-modal__specs dd {
+  margin: 0;
+
+  color: #182622;
+  font-size: 0.8rem;
+  font-weight: 600;
+
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* Materials */
+
+.project-modal__materials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-modal__materials span {
+  padding: 8px 12px;
+
+  background: #ebe6db;
+  border: 1px solid #ded5c4;
+  border-radius: 4px;
+
+  color: #806b43;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Key features */
+
+.project-modal__features {
+  list-style: disc;
+  padding-left: 18px;
+  margin: 0;
+}
+
+.project-modal__features li {
+  padding: 4px 0;
+
+  color: #66645f;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.project-modal__features li::marker {
+  color: #a1813d;
+}
+
+/* Enquiry button */
+
+.project-modal__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 50px;
+  padding: 14px 20px;
+  margin-top: 8px;
+
+  background: #182622;
+  color: #f7f5ef;
+
+  border: 1px solid #182622;
+  border-radius: 5px;
+
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+  transition: background 0.25s ease,
+              color 0.25s ease;
+}
+
+.project-modal__cta:hover {
+  background: #d7b765;
+  color: #182622;
+  border-color: #d7b765;
+}
+
+/* Close button */
+
+.project-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  background: #f7f5ef;
+  color: #182622;
+
+  border: 1px solid #dcd5c8;
+  border-radius: 50%;
+
+  font-size: 24px;
+  line-height: 1;
+
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+
+  transition: transform 0.25s ease,
+              background 0.25s ease;
+}
+
+.project-modal__close:hover {
+  transform: rotate(90deg);
+  background: #d7b765;
+}
+
+.project-modal__close:focus-visible,
+.project-modal__cta:focus-visible {
+  outline: 2px solid #a1813d;
+  outline-offset: 3px;
+}
+
+/* ==================================
+   PROJECT CARDS - MOBILE VIEW ONLY
+================================== */
+
+@media (max-width: 600px) {
+
+  .our-work__inner {
+    width: calc(100% - 32px);
+    margin: 0 auto;
+  }
+
+  .our-work__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    gap: 16px;
+  }
+
+  /* All five project cards */
+
+  .our-work__grid .work-card,
+  .our-work__grid .work-card--featured {
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: auto;
+
+    width: 100%;
+    height: 300px;
+    min-height: 300px;
+    max-height: none;
+
+    border-radius: 8px;
+    overflow: hidden;
+    visibility: visible;
+  }
+
+  /* Image container */
+
+  .our-work__grid .work-card__image-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    overflow: hidden;
+  }
+
+  /* Project image */
+
+  .our-work__grid .work-card__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Project caption */
+
+  .our-work__grid .work-card__caption {
+    padding: 18px;
+  }
+
+  .our-work__grid .work-card__caption h3 {
+    font-size: 1.4rem;
+    line-height: 1.2;
+  }
+
+  .our-work__grid .work-card__caption p {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  /* Project number and category */
+
+  .our-work__grid .work-card__topline {
+    padding: 12px;
+  }
+
+  .our-work__grid .work-card__meta {
+    font-size: 0.55rem;
+  }
+}
+
+/* ==========================================
+   PROJECT POPUP - MOBILE VIEW ONLY
+========================================== */
+
+@media (max-width: 600px) {
+
+  /* Popup background */
+
+  .project-modal {
+    padding: 14px;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  /* Main popup container */
+
+  .project-modal__panel {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+
+    width: 100%;
+    max-width: 460px;
+
+    height: auto;
+    max-height: 90dvh;
+
+    border-radius: 16px;
+    overflow: hidden;
+
+    background: #f5f2eb;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Project image at the top */
+
+  .project-modal__media {
+    position: relative;
+
+    width: 100%;
+    height: clamp(140px, 27dvh, 240px);
+    min-height: 0;
+
+    aspect-ratio: auto;
+    overflow: hidden;
+  }
+
+  .project-modal__media img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* METALIS branding on image */
+
+  .project-modal__media::after {
+    padding: 24px 18px 14px;
+
+    font-size: 10px;
+    letter-spacing: 4px;
+  }
+
+  /* Scrollable project information */
+
+  .project-modal__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+
+    padding: 22px 20px;
+    gap: 16px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #b6a17a transparent;
+  }
+
+  /* Project category */
+
+  .project-modal__eyebrow {
+    padding-right: 0;
+
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+  }
+
+  /* Project title */
+
+  .project-modal__content h3 {
+    font-size: 1.8rem;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+
+  /* Project description */
+
+  .project-modal__text {
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+
+  /* Information sections */
+
+  .project-modal__section {
+    padding-top: 14px;
+  }
+
+  .project-modal__section h4 {
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+  }
+
+  .project-modal__section p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  /* Project specifications */
+
+  .project-modal__specs {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .project-modal__specs div {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    padding: 12px;
+
+    border-radius: 6px;
+  }
+
+  .project-modal__specs dt {
+    font-size: 0.65rem;
+  }
+
+  .project-modal__specs dd {
+    font-size: 0.75rem;
+    text-align: right;
+  }
+
+  /* Materials */
+
+  .project-modal__materials {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .project-modal__materials span {
+    padding: 7px 10px;
+    font-size: 0.7rem;
+    border-radius: 5px;
+  }
+
+  /* Key features */
+
+  .project-modal__features li {
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  /* Full-width enquiry button */
+
+  .project-modal__cta {
+    width: 100%;
+    min-height: 48px;
+
+    margin-top: 4px;
+    padding: 12px 16px;
+
+    border-radius: 7px;
+    font-size: 0.7rem;
+  }
+
+  /* Close button */
+
+  .project-modal__close {
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+    z-index: 20;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    background: #f7f5ef;
+    color: #182622;
+
+    font-size: 22px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   }
 }
 
