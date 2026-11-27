@@ -1,4 +1,5 @@
 import Navbar from './NAVBAR/Navbar.jsx'
+import LoadingScreen from './Main_Section/LoadingScreen.jsx'
 import FloatingContact from './Main_Section/FloatingContact.jsx'
 import Footer from './Main_Section/Footer.jsx'
 import HomePage from './HomePage.jsx'
@@ -13,6 +14,7 @@ function App() {
 
   return (
     <>
+      <LoadingScreen />
       <Navbar isProductPage={isProductPage} />
       <main id="home">
         {isProductPage ? <ProductDetail slug={productSlug} /> : <HomePage />}

@@ -6,8 +6,8 @@ import video03 from '../Assets1/vide03.mp4'
 const slides = [
   {
     eyebrow: 'PREMIUM ALUMINIUM INTERIORS',
-    title: ['WELCOME TO METALIS.', 'CRAFTED FOR YOUR HOME.'],
-    description: 'Kitchens, wardrobes and interiors, thoughtfully made for the way you live.',
+    title: ['ALUMINIUM MODULAR', 'KITCHENS BY METALIS.'],
+    description: 'As an aluminium kitchen manufacturer, METALIS creates premium modular kitchens, custom wardrobes and made-to-measure interiors for the way you live.',
     action: 'Get a quote',
     actionType: 'enquiry',
     video: video01,

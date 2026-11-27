@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-const whatsappNumber = '917056100259'
+const whatsappNumber = '919034346105'
 const enquiryUrl = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=Hi%20Metalis%2C%20I%27d%20like%20to%20discuss%20a%20project.`
 
 function FloatingContact() {

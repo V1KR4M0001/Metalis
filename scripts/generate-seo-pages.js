@@ -7,8 +7,8 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const distDirectory = path.join(projectRoot, 'dist')
 const indexPath = path.join(distDirectory, 'index.html')
 const siteUrl = 'https://metalisdataweb.vercel.app'
-const homeTitle = 'Metalis | Premium Aluminium Kitchens, Wardrobes & Interiors'
-const homeDescription = 'Explore made-to-measure aluminium kitchens, wardrobes, wall panels and interiors by Metalis. Designed for modern living, built to last.'
+const homeTitle = 'Premium Aluminium Kitchens & Wardrobes | METALIS'
+const homeDescription = 'Discover premium aluminium modular kitchens, custom wardrobes, modern wall panels and luxury interior solutions by METALIS. Explore durable, elegant and made-to-measure designs.'
 
 function escapeHtml(value) {
   return value.replace(/[&<>"']/g, (character) => ({
@@ -28,7 +28,8 @@ function renderPage(template, { title, description, url, body }) {
     .replace(`content="${siteUrl}/"`, `content="${escapeHtml(url)}"`)
 
   if (body) {
-    html = html.replace(/<div id="root">[\s\S]*?<\/div>\s*<script type="module"/, `<div id="root">${body}</div>\n    <script type="module"`)
+    html = html.replace(/<noscript>[\s\S]*?<\/noscript>\s*/, '')
+    html = html.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${body}</div>`)
   }
 
   return html
@@ -47,7 +48,7 @@ await writeFile(
 for (const product of products) {
   const url = `${siteUrl}/products/${product.slug}`
   const html = renderPage(template, {
-    title: `${product.name} | Aluminium Interiors | Metalis`,
+    title: `${product.seoTitle} | METALIS`,
     description: product.detailDescription,
     url,
     body: `<main><h1>${escapeHtml(product.name)} by Metalis</h1><h2>${escapeHtml(product.detailHeading)}</h2><p>${escapeHtml(product.detailDescription)}</p><h2>Designed for your space</h2><p>${escapeHtml(product.highlights.join('. '))}.</p><p><a href="/#products">View all Metalis aluminium interiors</a></p></main>`,

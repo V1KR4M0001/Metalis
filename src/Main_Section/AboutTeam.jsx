@@ -94,8 +94,9 @@ function AboutTeam() {
           </div>
           <div className="about-team__intro">
             <p>
-              Meet our architects and connect with Metalis in Panipat, whether
-              you&apos;re ready to build or still exploring ideas.
+              Meet our architects and connect with Metalis for aluminium
+              interior solutions from our Panipat studio, whether you&apos;re
+              ready to build or still exploring ideas.
             </p>
           </div>
         </header>

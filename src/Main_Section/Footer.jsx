@@ -145,7 +145,7 @@ function Footer({ isProductPage = false }) {
               Tell us about your space <span aria-hidden="true">↗</span>
             </button>
             <a
-              href="https://api.whatsapp.com/send?phone=917056100259&text=Hi%20Metalis%2C%20I%27d%20like%20to%20discuss%20a%20project."
+              href="https://api.whatsapp.com/send?phone=919034346105&text=Hi%20Metalis%2C%20I%27d%20like%20to%20discuss%20a%20project."
               target="_blank"
               rel="noreferrer"
             >
