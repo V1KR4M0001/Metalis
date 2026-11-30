@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 const links = [
   { label: 'Products', href: '#products' },
   { label: 'Projects', href: '#projects' },
-  { label: <>Quality <span className="navbar__amp">&amp;</span><br /> Manufacturing</>, href: '#quality' },
+  { label: <>Quality <span className="navbar__amp">&amp;</span><br /> Manufacturing</>, href: '#why-matalis' },
   { label: 'About', href: '#about' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Contact', href: '#contact' },

@@ -31,7 +31,7 @@ const reasons = [
 function ReasonIcon({ name }) {
   return (
     <svg
-      className="why-alufurn__icon"
+      className="why-matalis__icon"
       viewBox="0 0 48 48"
       fill="none"
       stroke="currentColor"
@@ -72,7 +72,7 @@ function ReasonIcon({ name }) {
   )
 }
 
-function WhyAlufurn() {
+function WhyMatalis() {
   const sectionRef = useRef(null)
   const [isVisible, setIsVisible] = useState(
     () => typeof window === 'undefined'
@@ -98,19 +98,19 @@ function WhyAlufurn() {
 
   return (
     <section
-      className={`why-alufurn${isVisible ? ' why-alufurn--visible' : ''}`}
-      id="why-alufurn"
+      className={`why-matalis${isVisible ? ' why-matalis--visible' : ''}`}
+      id="why-matalis"
       ref={sectionRef}
-      aria-labelledby="why-alufurn-title"
+      aria-labelledby="why-matalis-title"
     >
-      <div className="why-alufurn__inner">
-        <header className="why-alufurn__heading">
-          <p className="why-alufurn__eyebrow">
+      <div className="why-matalis__inner">
+        <header className="why-matalis__heading">
+          <p className="why-matalis__eyebrow">
             <span aria-hidden="true" />
-            Why ALUFURN
+            Why Matalis
           </p>
-          <div className="why-alufurn__title-row">
-            <h2 id="why-alufurn-title">
+          <div className="why-matalis__title-row">
+            <h2 id="why-matalis-title">
               What Sets Us
               <br />
               <em>Apart.</em>
@@ -122,17 +122,17 @@ function WhyAlufurn() {
           </div>
         </header>
 
-        <div className="why-alufurn__grid">
-          <div className="why-alufurn__side why-alufurn__side--left">
+        <div className="why-matalis__grid">
+          <div className="why-matalis__side why-matalis__side--left">
           {reasons.map((reason, index) => (
             index < 2 && (
             <article
-              className="why-alufurn__card"
+              className="why-matalis__card"
               key={reason.number}
               style={{ '--card-index': index }}
             >
-              <div className="why-alufurn__card-top">
-                <span className="why-alufurn__number">{reason.number}</span>
+              <div className="why-matalis__card-top">
+                <span className="why-matalis__number">{reason.number}</span>
                 <ReasonIcon name={reason.icon} />
               </div>
               <h3>{reason.title}</h3>
@@ -142,28 +142,28 @@ function WhyAlufurn() {
           ))}
           </div>
 
-          <div className="why-alufurn__visual">
-            <div className="why-alufurn__visual-frame">
+          <div className="why-matalis__visual">
+            <div className="why-matalis__visual-frame">
               <img src={whyImage} alt="Modern modular living interior" />
-              <span className="why-alufurn__badge why-alufurn__badge--check" aria-label="Quality approved">
+              <span className="why-matalis__badge why-matalis__badge--check" aria-label="Quality approved">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="m6.5 12.5 3.5 3.5 7.5-8" />
                 </svg>
               </span>
-              <span className="why-alufurn__badge why-alufurn__badge--rating">100%</span>
+              <span className="why-matalis__badge why-matalis__badge--rating">100%</span>
             </div>
           </div>
 
-          <div className="why-alufurn__side why-alufurn__side--right">
+          <div className="why-matalis__side why-matalis__side--right">
           {reasons.map((reason, index) => (
             index >= 2 && (
             <article
-              className="why-alufurn__card"
+              className="why-matalis__card"
               key={reason.number}
               style={{ '--card-index': index }}
             >
-              <div className="why-alufurn__card-top">
-                <span className="why-alufurn__number">{reason.number}</span>
+              <div className="why-matalis__card-top">
+                <span className="why-matalis__number">{reason.number}</span>
                 <ReasonIcon name={reason.icon} />
               </div>
               <h3>{reason.title}</h3>
@@ -178,4 +178,4 @@ function WhyAlufurn() {
   )
 }
 
-export default WhyAlufurn
+export default WhyMatalis
