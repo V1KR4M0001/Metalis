@@ -1,5 +1,5 @@
-import ProductArtwork from './ProductArtwork.jsx'
 import { products } from './productData.js'
+import { productImages } from './productImages.js'
 
 function ProductDetail({ slug }) {
   const product = products.find((item) => item.slug === slug)
@@ -15,6 +15,8 @@ function ProductDetail({ slug }) {
       </section>
     )
   }
+
+  const image = productImages[product.slug]
 
   return (
     <section className="product-detail" aria-labelledby="product-detail-title">
@@ -41,9 +43,16 @@ function ProductDetail({ slug }) {
             </button>
           </div>
 
-          <div className={`product-detail__artwork extended-card--${product.visual}`}>
-            <ProductArtwork item={product} />
-            <span className="product-detail__material">Made in aluminium</span>
+          <div className="product-detail__artwork">
+            <div className="product-detail__image-frame">
+              <img
+                className="product-detail__image"
+                src={image.src}
+                alt={image.alt}
+                fetchPriority="high"
+                decoding="async"
+              />
+            </div>
           </div>
         </div>
 

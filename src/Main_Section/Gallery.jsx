@@ -84,18 +84,18 @@ const galleryItems = [
     alt: "Warm contemporary lounge with large windows and natural finishes",
   },
   {
-    id: "warm-interior",
-    category: "LIVING / STORAGE",
-    title: "Warmth in every line",
+    id: "sage-bathroom-vanity",
+    category: "VANITY / BATHROOM",
+    title: "A calmer kind of routine",
     image: galleryImage11,
-    alt: "Warm contemporary lounge with large windows and natural finishes",
+    alt: "Minimal bathroom vanity with sage-green cabinetry and an illuminated mirror",
   },
   {
-    id: "warm-interior",
-    category: "LIVING / STORAGE",
-    title: "Warmth in every line",
+    id: "illuminated-bedroom-wardrobe",
+    category: "WARDROBE / BEDROOM",
+    title: "Storage, softly illuminated",
     image: galleryImage12,
-    alt: "Warm contemporary lounge with large windows and natural finishes",
+    alt: "Bedroom wardrobe with glass doors, open shelving, and warm built-in lighting",
   },
 ];
 
