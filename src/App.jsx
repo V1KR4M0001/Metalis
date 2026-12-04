@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react'
 import Navbar from './NAVBAR/Navbar.jsx'
 import LoadingScreen from './Main_Section/LoadingScreen.jsx'
 import FloatingContact from './Main_Section/FloatingContact.jsx'
@@ -6,6 +7,8 @@ import HomePage from './HomePage.jsx'
 import ProductDetail from './Main_Section/ProductDetail.jsx'
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true)
+  const completeLoading = useCallback(() => setIsLoading(false), [])
   const productPath = window.location.pathname.match(/^\/products\/([a-z0-9-]+)\/?$/i)
   const productSlug = productPath
     ? productPath[1]
@@ -14,13 +17,18 @@ function App() {
 
   return (
     <>
-      <LoadingScreen />
-      <Navbar isProductPage={isProductPage} />
-      <main id="home">
-        {isProductPage ? <ProductDetail slug={productSlug} /> : <HomePage />}
-      </main>
-      <Footer isProductPage={isProductPage} />
-      <FloatingContact />
+      {isLoading ? (
+        <LoadingScreen onComplete={completeLoading} />
+      ) : (
+        <>
+          <Navbar isProductPage={isProductPage} />
+          <main id="home">
+            {isProductPage ? <ProductDetail slug={productSlug} /> : <HomePage />}
+          </main>
+          <Footer isProductPage={isProductPage} />
+          <FloatingContact />
+        </>
+      )}
     </>
   )
 }

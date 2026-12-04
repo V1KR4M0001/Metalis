@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 
-const LoadingScreen = () => {
+const LoadingScreen = ({ onComplete }) => {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setVisible(false);
+      onComplete();
     }, 3000);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [onComplete]);
 
   if (!visible) return null;
 

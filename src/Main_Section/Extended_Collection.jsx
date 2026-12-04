@@ -108,34 +108,38 @@ function ExtendedCollection() {
                 </div>
 
                 <div className="product-feature__copy">
-                  <div className="product-feature__icon">
-                    <ProductIcon type={item.icon} />
-                  </div>
-                  <span className="product-feature__rule" aria-hidden="true" />
-                  <h3 className="product-feature__title" id={`product-feature-title-${index}`}>
-                    {item.segments.map((segment) => (
-                      <a
-                        className="product-feature__name"
-                        href={`/products/${segment.product.slug}`}
-                        key={segment.product.slug}
-                      >
-                        {segment.lines.map((line, lineIndex) => (
-                          <span
-                            className={lineIndex === segment.accentLine ? 'product-feature__accent' : ''}
-                            key={line}
+                  <div className="product-feature__heading">
+                    <div className="product-feature__icon">
+                      <ProductIcon type={item.icon} />
+                    </div>
+                    <div className="product-feature__heading-copy">
+                      <span className="product-feature__rule" aria-hidden="true" />
+                      <h3 className="product-feature__title" id={`product-feature-title-${index}`}>
+                        {item.segments.map((segment) => (
+                          <a
+                            className="product-feature__name"
+                            href={`/products/${segment.product.slug}`}
+                            key={segment.product.slug}
                           >
-                            {line}
-                          </span>
+                            {segment.lines.map((line, lineIndex) => (
+                              <span
+                                className={lineIndex === segment.accentLine ? 'product-feature__accent' : ''}
+                                key={line}
+                              >
+                                {line}
+                              </span>
+                            ))}
+                          </a>
                         ))}
-                      </a>
-                    ))}
-                  </h3>
+                      </h3>
+                    </div>
+                  </div>
                   <a
                     className="product-feature__arrow"
                     href={`/products/${destination.slug}`}
-                    aria-label={`Explore ${destination.name}`}
+                    aria-label={`Know more about ${destination.name}`}
                   >
-                    <span aria-hidden="true">→</span>
+                    Know More  <span className="product-feature__arrow-icon" aria-hidden="true">&#8599;</span>
                   </a>
                 </div>
               </article>
